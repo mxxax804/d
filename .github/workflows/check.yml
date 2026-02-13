@@ -1,0 +1,16 @@
+name: ticket-check
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mooyoul/melon-ticket-actions@v1.1.0
+        with:
+          product-id: 여기에번호
+          schedule-id: 여기에번호
+          seat-id: 여기에번호
+          slack-incoming-webhook-url: ${{ secrets.SLACK }}
